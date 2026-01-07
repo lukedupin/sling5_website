@@ -1,0 +1,317 @@
+---
+// src/pages/index.astro
+// Landing page for the Sling5 project – a low‑cost phone & chat scheduling solution
+import { getCollection, type CollectionEntry } from 'astro:content';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Hero from '@sections/marketing/Hero.astro';
+import LogoCloud from '@sections/marketing/LogoCloud.astro';
+import HowItWorks from '@sections/marketing/HowItWorks.astro';
+import FeaturesSection from '@sections/marketing/FeaturesSection.astro';
+import BentoGrid from '@sections/marketing/BentoGrid.astro';
+import PricingTable from '@sections/pricing/PricingTable.astro';
+import TestimonialsSection from '@sections/social-proof/TestimonialsSection.astro';
+import CTA from '@sections/marketing/CTA.astro';
+import Newsletter from '@sections/marketing/Newsletter.astro';
+import { siteConfig } from '@/config';
+import IntegrationsGrid from '@sections/marketing/IntegrationsGrid.astro';
+
+type TestimonialEntry = CollectionEntry<'testimonials'>;
+
+// Pull published testimonials from the content collection
+const testimonials = await getCollection(
+  'testimonials',
+  ({ data }: { data: TestimonialEntry['data'] }) => !data.draft
+);
+const sortedTestimonials = [...testimonials].sort(
+  (a: TestimonialEntry, b: TestimonialEntry) => a.data.order - b.data.order
+);
+
+// ---- Hero section ----------------------------------------------------------
+const hero = {
+  title: 'Automated Voice / Chat Curation & Scheduling',
+  subtitle: 'Made for tradesmen, 24/7, no more on-site interruptions',
+  primaryCTA: { label: 'Start Free Trial', href: '/signup' },
+  secondaryCTA: { label: 'Learn More', href: '#features' }
+};
+
+// ---- How it Works ----------------------------------------------------------
+const howItWorks = {
+  title: 'How Sling5 Works in 3 Simple Steps',
+  subtitle: 'Seamless call capture, calendar booking, and instant notifications',
+  steps: [
+    {
+      title: 'Auto‑Answer',
+      description:
+        'When a client calls your phone rings 3 times and then greets them with a friendly voice‑bot.',
+      icon: 'lucide:phone'
+    },
+    {
+      title: 'Capture & Schedule',
+      description:
+        'The bot captures and summerizes the conversation, pulls your free time blocks from Google Calendar, and offers a callback slot.',
+      icon: 'lucide:calendar-check'
+    },
+    {
+      title: 'Notify & Record',
+      description:
+        'A calendar event is created, SMS & email are sent with a transcript, summary and the event link.',
+      icon: 'lucide:mail'
+    }
+  ],
+  variant: 'horizontal',
+  background: 'muted'
+};
+
+// ---- Features section ------------------------------------------------------
+const features = [
+  {
+    icon: 'lucide:phone-call',
+    title: 'Auto‑Answer & Ring Logic',
+    description:
+      'Three‑ring delay with cell‑fallback, then a voice matched bot picks up, can answer business questions and schedule follow-ups.'
+  },
+  {
+    icon: 'lucide:calendar',
+    title: 'Google Calendar Integration',
+    description:
+      'Read/write events, schedule follow-ups during open slots and efficiently manager your clients.'
+  },
+  {
+    icon: 'lucide:smartphone',
+    title: 'Voice matched bot',
+    description:
+      'Bi-directional chat bot fields phone calls so you wont be interrupt on a job-site.'
+  },
+  {
+    icon: 'lucide:mail',
+    title: 'SMS & Email Alerts',
+    description:
+      'Urgent 5‑6 word summary, full transcript, and calendar link – all within seconds of call end.'
+  },
+  {
+    icon: 'lucide:message-circle',
+    title: 'Web Chatbot Integration',
+    description:
+      'Website chatbot uses your knowledge base – chat or schedule a call directly from your storefront.'
+  }
+];
+
+// ---- Bento (optional) ------------------------------------------------------
+const bentoItems = [
+  {
+    title: 'Dedicated phone number',
+    description: 'Get a dedicated local or toll-free number for your business.',
+    icon: 'lucide:cloud-upload',
+    size: 'medium',
+    accent: 'yellow',
+    href: '/docs/api'
+  },
+  {
+    title: 'Website and chat widget',
+    description: 'Purpose built website and chat widget to capture leads 24/7.',
+    icon: 'lucide:lock',
+    size: 'large',
+    accent: 'green',
+    href: '/docs/security'
+  },
+  {
+    title: 'Your knowledge base',
+    description: 'Integrate your existing knowledge base to improve bot responses. Hours of operations, services, pricing, and more.',
+    icon: 'lucide:lock',
+    size: 'large',
+    accent: 'purple',
+    href: '/docs/security'
+  },
+  {
+    title: 'Email & SMS',
+    description: 'Notifications, summerization, and transcripts.',
+    icon: 'lucide:lock',
+    size: 'small',
+    accent: 'orange',
+    href: '/docs/security'
+  },
+  {
+    title: 'Calendar Sync',
+    description: 'Connect your Google Calendar to manage your availability and schedule follow-ups automatically.',
+    icon: 'lucide:lock',
+    size: 'small',
+    accent: 'blue',
+    href: '/docs/security'
+  },
+];
+
+// ---- Pricing ---------------------------------------------------------------
+const pricingPlans = [
+  {
+    name: 'Basic',
+    customPrice: '$299',
+    annotatedPrice: 'per month',
+    description:
+      'Auto‑Answer, IVR, Calendar Sync, SMS & Email notifications. 1‑month free trial included.',
+    features: [
+      'Auto‑Answer & Ring Logic',
+      'Google Calendar Integration',
+      'SMS & Email Alerts',
+      'Web Chatbot (lite)'
+    ],
+    cta: { label: 'Start Free Trial', href: '/signup' }
+  },
+  {
+    name: 'Premium',
+    customPrice: '$300',
+    annotatedPrice: 'per month',
+    description:
+      'All Basic features + analytics dashboard, priority support and advanced LLM tooling.',
+    features: [
+      'All Basic features',
+      'Analytics Dashboard',
+      'Priority Support',
+      'Advanced LLM (OpenAI/Claude)'
+    ],
+    highlighted: true,
+    cta: { label: 'Get Started', href: '/signup' }
+  }
+];
+
+// ---- CTA ---------------------------------------------------------------
+const finalCTA = {
+  title: 'Ready to never miss a call again?',
+  description:
+    'Start your free trial today and get a full phone, chat, and calendar stack for only $299 per month.',
+  action: { label: 'Start Free Trial', href: '/signup' }
+};
+
+const integrations = [
+  {
+    name: 'Gmail',
+    logo: '/images/integrations/gmail.svg',
+    category: 'Communication',
+    featured: true,
+    description: 'Get client notifications, and conversation summaries in your Gmail.',
+    href: '/integrations',
+  },
+  {
+    name: 'GCalendar',
+    logo: '/images/integrations/google-calendar.svg',
+    category: 'Scheduling',
+    featured: true,
+    description: 'Sling5 integrates with GCalendar to schedule followup calls.',
+    href: '/integrations',
+  },
+  {
+    name: 'Phone System',
+    logo: '/images/integrations/phone-calling.svg',
+    category: 'Voice',
+    featured: true,
+    description: 'Voice chat agent.',
+    href: '/integrations',
+  },
+];
+
+const featuredIntegrations = integrations.filter((i) => i.featured);
+---
+
+<MarketingLayout
+  title={`${siteConfig.name} – ${siteConfig.description}`}
+  description={siteConfig.description}
+>
+  <!-- Hero -->
+  <Hero
+    title={hero.title}
+    subtitle={hero.subtitle}
+    primaryCTA={hero.primaryCTA}
+    secondaryCTA={hero.secondaryCTA}
+  />
+
+  <!-- Logo Cloud (placeholder – replace with real logos) -->
+  <LogoCloud
+    title="Trusted by tradesmen in America"
+    logos={[
+      { name: 'Company A', src: '/images/logos/logoipsum-1.svg' },
+      { name: 'Company B', src: '/images/logos/logoipsum-2.svg' },
+      { name: 'Company C', src: '/images/logos/logoipsum-3.svg' },
+      { name: 'Company D', src: '/images/logos/logoipsum-4.svg' },
+      { name: 'Company E', src: '/images/logos/logoipsum-5.svg' },
+      { name: 'Company F', src: '/images/logos/logoipsum-6.svg' },
+    ]}
+    grayscale={false}
+    logoSize="lg"
+  />
+
+  <!-- How it Works -->
+  <HowItWorks
+    title={howItWorks.title}
+    subtitle={howItWorks.subtitle}
+    steps={howItWorks.steps}
+    variant={howItWorks.variant}
+    background={howItWorks.background}
+  />
+
+  <IntegrationsGrid
+    title="Seamless Integration"
+    subtitle="Sling5's world class onboarding walks you through integarting your existing workflows."
+    integrations={featuredIntegrations}
+    variant="detailed"
+    invertOnDark={false}
+    columns={3}
+    background="default"
+    footerLink={{ label: 'View all integrations →', href: '/integrations' }}
+  />
+
+  <!-- Features -->
+  <FeaturesSection
+    title="Core Features"
+    subtitle="Everything you need to capture leads and schedule calls effortlessly."
+    features={features}
+    background="muted"
+    id="features"
+  />
+
+  <!-- Bento Grid – optional extras -->
+  <BentoGrid
+    title="Increase billable hours"
+    subtitle="Less job-site interrupts, never miss a client."
+    items={bentoItems}
+    background="muted"
+  />
+
+  <!-- Pricing -->
+  <PricingTable
+    title="Pricing"
+    subtitle="Simple, transparent, and free of hidden costs."
+    plans={pricingPlans}
+    annualDiscount={null}
+    background="default"
+    footerLink={{ label: 'See all features →', href: '#features' }}
+  />
+
+  <!-- Testimonials (if available) -->
+  {
+    siteConfig.features.testimonials && sortedTestimonials.length > 0 && (
+      <TestimonialsSection
+        title="What our customers say"
+        subtitle="Real results from real businesses."
+        background="muted"
+        limit={4}
+        footerLink={{ label: 'See all testimonials →', href: '/testimonials' }}
+        testimonials={sortedTestimonials.map((t) => ({
+          quote: t.data.quote,
+          author: t.data.author,
+          role: t.data.role,
+          company: t.data.company,
+          avatar: t.data.avatar
+        }))}
+      />
+    )
+  }
+
+  <!-- Call‑to‑Action -->
+  <CTA
+    title={finalCTA.title}
+    description={finalCTA.description}
+    action={finalCTA.action}
+  />
+
+  <!-- Newsletter sign‑up -->
+  <Newsletter />
+</MarketingLayout>
